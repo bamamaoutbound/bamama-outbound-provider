@@ -27,6 +27,12 @@ nav a:hover{color:#fff;background:var(--green2)}
 .hero small{display:inline-block;color:#173f35;background:var(--yellow);font-weight:900;letter-spacing:2.5px;padding:7px 13px;border-radius:4px}
 h1{font-size:clamp(38px,6vw,66px);line-height:1.08;margin:22px 0;text-shadow:0 3px 18px #0005}
 .hero p{font-size:18px;margin-bottom:30px;max-width:590px;color:#f3fff9}
+.hpoi-member{display:inline-flex;align-items:center;gap:12px;margin:0 0 25px;padding:10px 16px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16);color:var(--green)}
+.hpoi-member img{display:block;width:76px;height:52px;object-fit:contain}
+.hpoi-member span{display:flex;flex-direction:column;line-height:1.35}
+.hpoi-member strong{font-size:14px;letter-spacing:.7px}
+.hpoi-member small{font-size:11px;color:#59675f;font-weight:700;letter-spacing:.2px}
+@media(max-width:700px){.hpoi-member{margin-bottom:20px;padding:8px 12px}.hpoi-member img{width:65px;height:44px}}
 .btn{display:inline-block;background:linear-gradient(110deg,var(--yellow),var(--orange));color:#173f35;padding:14px 27px;border-radius:6px;text-decoration:none;font-weight:900;letter-spacing:.4px;box-shadow:0 8px 22px rgba(255,138,36,.25);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,138,36,.35)}
 section{padding:82px 8%}
@@ -155,6 +161,7 @@ section{padding:62px 7%}
 <div class="hero" id="home">
 <div class="hero-content">
 <small>BANGKIT MAJU MANDIRI</small>
+<div class="hpoi-member"><img src="HPOI-PNG-BLACK.png" alt="Logo Himpunan Provider Outbound Indonesia"><span><strong>MEMBER OF HPOI</strong><small>Himpunan Provider Outbound Indonesia</small></span></div>
 <h1>BUILD CONNECTION.<br>CREATE EXPERIENCE.</h1>
 <p>Membangun kebersamaan, memperkuat kerja sama, dan menciptakan pengalaman outbound yang berkesan bersama BAMAMA.</p>
 <a class="btn" href="#program">JELAJAHI PROGRAM</a>
