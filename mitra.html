@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klien & Mitra | BAMAMA Outbound Provider</title>
+<meta name="description" content="Daftar lembaga pendidikan, perusahaan, instansi, dan organisasi yang pernah bekerja sama dengan BAMAMA Outbound Provider.">
+<style>
+:root{--green:#123f35;--green2:#1b6652;--orange:#ff8a24;--yellow:#ffd447;--ink:#24332c;--muted:#64736c;--cream:#fffaf1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);line-height:1.6;background:#f7faf8}
+header{background:#fff;padding:12px 7%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--orange);box-shadow:0 4px 18px #123f3512}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green)}.brand img{width:68px;height:60px;object-fit:contain}.brand strong{font-size:27px;letter-spacing:2px;display:block;line-height:1.1}.brand small{font-size:10px;letter-spacing:2px;color:#e66d12;font-weight:800}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--green);font-weight:800;text-decoration:none;padding:8px 12px;border-radius:24px;font-size:14px}nav a:hover{background:var(--green);color:#fff}
+.hero{padding:65px 7% 58px;color:#fff;background:linear-gradient(115deg,#103d34,#176b58 70%,#1386a0)}.hero small{color:var(--yellow);font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:12px 0}.hero p{max-width:760px;color:#e3f2ec;margin:0}
+main{max-width:1200px;margin:auto;padding:36px 5% 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}.intro h2{color:var(--green);font-size:25px;margin:0}.intro p{color:var(--muted);margin:5px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#fff;border:1px solid #e3ece6;border-radius:12px;padding:10px 15px;min-width:115px}.stat b{display:block;color:var(--green);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.controls{background:#fff;padding:16px;border:1px solid #e3ece6;border-radius:15px;display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 28px;box-shadow:0 5px 20px #123f3508}
+input,select{width:100%;padding:13px 14px;border:1px solid #d7e1da;border-radius:9px;font-size:15px;background:#fff;color:var(--ink);outline-color:var(--green2)}
+.group{background:#fff;border:1px solid #e3ece6;border-radius:15px;margin:18px 0;overflow:hidden;box-shadow:0 6px 22px #123f3508}.group-head{padding:20px 22px;background:#f0f8f4;border-bottom:1px solid #e3ece6;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.group-head h3{margin:0;color:var(--green);font-size:20px}.count{font-size:12px;font-weight:800;background:#fff;border:1px solid #dce9e0;color:var(--green2);padding:5px 10px;border-radius:20px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:8px 22px 18px}.item{padding:11px 2px;border-bottom:1px solid #edf1ee;display:flex;gap:10px;align-items:flex-start;font-size:14px}.dot{width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--orange);margin-top:7px}.empty{display:none;padding:30px;text-align:center;color:var(--muted)}
+footer{background:#0c2d27;color:#dcebe4;text-align:center;padding:25px;border-top:5px solid var(--orange);font-size:13px}
+@media(max-width:650px){header{justify-content:center;text-align:center}nav{justify-content:center}.controls{grid-template-columns:1fr}.list{grid-template-columns:1fr;padding:5px 17px 15px}.hero{padding:48px 7%}.brand img{width:58px;height:52px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="/"><img src="logobmm.png" alt="Logo BAMAMA"><span><strong>BAMAMA</strong><small>OUTBOUND PROVIDER</small></span></a>
+<nav><a href="/">Home</a><a href="/#about">Profil</a><a href="/#program">Program</a><a href="/#paket">Paket</a><a href="/mitra.html">Klien & Mitra</a><a href="/#kontak">Kontak</a></nav>
+</header>
+<section class="hero"><small>OUR CLIENTS & PARTNERS</small><h1>Klien & Mitra BAMAMA</h1><p>Apresiasi atas kepercayaan sekolah, lembaga pendidikan, perusahaan, instansi, organisasi, dan komunitas yang pernah berkegiatan bersama BAMAMA Outbound Provider.</p></section>
+<main>
+<div class="intro"><div><h2>Jaringan Kolaborasi</h2><p>Telusuri daftar klien dan mitra berdasarkan nama atau wilayah.</p></div><div class="stats"><div class="stat"><b id="total">0</b><span>Nama terdaftar</span></div><div class="stat"><b>2</b><span>Kategori utama</span></div></div></div>
+<div class="controls"><input id="search" type="search" placeholder="Cari nama lembaga, sekolah, perusahaan..."><select id="region"><option value="">Semua wilayah</option></select></div>
+<div id="groups"></div><div class="empty" id="empty">Tidak ada nama yang cocok dengan pencarian.</div>
+</main>
+<footer>© 2026 BAMAMA Outbound Provider · Bangkit Maju Mandiri · Build Connection. Create Experience.</footer>
+<script>
+const education = `
+SD Muhammadiyah Wringin Anom Gresik - Gresik
+Artamadu SDN Malang - Malang
+SDN Ngampelsari Candi SDA - Sidoarjo
+SD Al-Azhar 11
+SD Vision
+KB As Syarif Sooko - Mojokerto
+TK Pembina Kesiman
+SDN Kedung Manunggal Pungging - Mojokerto
+SDN 3 Tambak Menjangan Lamongan - Lamongan
+KB Islam An-Nur Pungging - Mojokerto
+SDI Ma'arif Pandaan - Pasuruan
+Godwing School
+SDN Jatigedong 1 Kec. Ploso Jombang - Jombang
+SDN Trawas 1 - Mojokerto
+TK RA Al Fath Sidoarjo - Sidoarjo
+SD Muga Pandaan - Pasuruan
+Inspirasi School Sidoarjo - Sidoarjo
+SD Al-Muttaqien Surabaya - Surabaya
+SD Al Muslim Sidoarjo - Sidoarjo
+Abacus Sidoarjo - Sidoarjo
+Gugus 1 Paud Sugio Lamongan - Lamongan
+SDIT Darut Taqwa
+SD NU 1 Trate - Gresik
+KB dan TK Al-Amin
+SDIT Ar-Rahma
+SDIT Permata
+SD Muhammadiyah 15 SBY - Surabaya
+MIN 4 Jombang - Jombang
+SD NU Durensewu - Pasuruan
+Ersya School
+Little Sun - Surabaya
+SD Muhammadiyah 5 SBY - Surabaya
+SD - SMP Budi Mulia Gresik Kristen - Gresik
+KB-TK ABA 13 Pungging - Mojokerto
+Himpaudi se Kec. Kutorejo - Mojokerto
+TK Islam Nurul Huda 2 Kota MJK - Mojokerto
+Darmawanita TK Belik - Mojokerto
+SDI Permata Mojosari - Mojokerto
+TK Negeri Pembina Gedeg Ibu & Anak - Mojokerto
+RA Darussalam & KB Kuncup Bunga Pacet - Mojokerto
+MI Roudlotun Nasyi'in Lamongan - Lamongan
+MTS Istimewa Amanatul Ummah - Mojokerto
+SMA Muhammadiyah 1 Gresik - Gresik
+SMAN 2 Sidoarjo - Sidoarjo
+SMP Bahauddin
+MA Bidayatul Hidayah Jatirejo - Mojokerto
+SMAN Kabuh Jombang - Jombang
+MTSN 4 Jombang - Jombang
+MTSN Kota Pasuruan - Pasuruan
+Ar-Rayyan SBY SMP-SMA - Surabaya
+SMAN 1 Waru - Sidoarjo
+MA Darul Ulum Glagah Jetis - Mojokerto
+SMA NU 1 Gresik - Gresik
+SMP Kemala Bhayangkari Waru - Sidoarjo
+SMA Islam Lamongan - Lamongan
+MTSN 3 Sidoarjo - Sidoarjo
+SMP JAC SBY - Surabaya
+SMAN 1 Gedeg - Mojokerto
+SMK Al-Falah Probolinggo - Probolinggo
+SMP Al-Irsyad - Surabaya
+SMAN 1 Porong - Sidoarjo
+SMK Kemala Bhayangkari - Sidoarjo
+SMAS Senopati
+OSPK SMAN 1 Puri Mojokerto - Mojokerto
+SMAN 1 Dawarblandong - Mojokerto
+SMP Islam Al Amin Sidoarjo - Sidoarjo
+SMAN 3 Jombang - Jombang
+SMP 2 Pandaan - Pasuruan
+SMPN 1 Pungging - Mojokerto
+SMPN 4 Tuban - Tuban
+MTSN Gresik - Gresik
+OSIM MTSN 1 Pasuruan - Pasuruan
+SMP Al-Falah Darussalam - Sidoarjo
+SMA Giki 3 - Surabaya
+SMPN 2 Dlanggu - Mojokerto
+MAN 1 Pasuruan - Pasuruan
+MTS Taswirul Afkar SBY - Surabaya
+SMAN 1 Bangsal - Mojokerto
+SMP Hangtuah 5 - Sidoarjo
+MTS-MA Nur Al-Jadid Waru - Sidoarjo
+SMP An-Najiyah SBY - Surabaya
+SMPN 2 Tembelang - Jombang
+MTS + MA AL-Mustofa - Mojokerto
+SMPN 1 Winongan - Pasuruan
+MTSN 12 Jombang - Jombang
+SMAN 1 Purwosari - Pasuruan
+SMAN Giki 2 SBY - Surabaya
+SMKN 3 Jombang - Jombang
+SMPN 2 Krian - Sidoarjo
+SMP Lekok Pasuruan - Pasuruan
+SMK Ketintang - Surabaya
+SMP PGRI 9 SDA - Sidoarjo
+SMAN 1 Gedangan - Sidoarjo
+SMPN 2 Candi - Sidoarjo
+MTSN 2 SBY - Surabaya
+SMPN 1 Kota Mojokerto - Mojokerto
+MTS Hasan & SMP Munadi
+SMA DR. Soetomo - Surabaya
+SMAN 1 Mojosari - Mojokerto
+SMPN 1 Ngoro - Mojokerto
+MTSN 2 SDA - Sidoarjo
+SMPN 2 Mojoanyar - Mojokerto
+SMPN 4 Jombang - Jombang
+SMPN 1 Sukodadi - Lamongan
+SMP 1 Mojosari - Mojokerto
+Al-Mizan SMA SBY - Surabaya
+SMKN 1 Blega - Bangkalan - Bangkalan
+SMPN 4 SDA - Sidoarjo
+SMPN 1 Candi - Sidoarjo
+SMPN se Lamongan - Lamongan
+SMP Dharma Wanita SDA - Sidoarjo
+SMPN 2 Jetis - Mojokerto
+SMP 1 Tarik - Sidoarjo
+Panorama SMP 2 Dawarblandong - Mojokerto
+SMP 1 Kedungpring Lamongan - Lamongan
+SMPN 2 Megaluh Jombang - Jombang
+MTS Al-Falah Mojosari - Mojokerto
+SMA Muhammadiyah 2 SDA - Sidoarjo
+SMP GKKI 1 Surabaya - Surabaya
+SMKN 10 Surabaya - Surabaya
+SMPN 1 Buduran - Sidoarjo
+SMA Yasmu Manyar Gresik - Gresik
+SMK BIM Mojokerto Kota - Mojokerto
+SMPN 2 Kutorejo - Mojokerto
+SMPN 2 Puri - Mojokerto
+SMPN 2 Sidoarjo - Sidoarjo
+Osis Sneda Lamongan SMPN 2 - Lamongan
+MAN 1 Lamongan - Lamongan
+Taman Siswa SMP, SMA, SMK Jombang - MJK - Jombang / Mojokerto
+An-Najiyah SMA - Surabaya
+SMPN 2 Pungging - Mojokerto
+SMPN 3 Sidoarjo - Sidoarjo
+SMPN 2 Buduran - Sidoarjo
+SMK YPPI SBY - Surabaya
+SMP 7 Kota Mojokerto - Mojokerto
+SMPN 3 Candi - Sidoarjo
+SMP Cahaya SBY - Surabaya
+SMPN 2 Sukodono - Sidoarjo
+SMPN 1 Tanggulangin - Sidoarjo
+Ponpes Roudhotul Mutaabidin Lamongan - Lamongan
+SMP Yustinus
+MA Miftahul Ulum Bojonegoro - Bojonegoro
+SMPN 2 Mantup - Lamongan
+SMAN 1 Manyar - Gresik
+Ponpes Al-Fatih SBY - Surabaya
+SMAN 3 Bangkalan - Bangkalan
+Sekolah Rakyat Menengah Pertama 15 Mojokerto - Mojokerto
+MA Al-Fatih SBY - Surabaya
+SMP IT Al-Anwar
+SMP Balongbendo - Sidoarjo
+SMAN 1 Lumbang Pasuruan - Pasuruan
+SMPN 1 Turi Lamongan - Lamongan
+Sekolah Rakyat SMP & SMA 7 Probolinggo - Probolinggo
+Ponpes Darul Hikmah
+SMPN 1 Bagor Nganjuk - Nganjuk
+`.trim().split('\n');
+const corporate = `
+Inovatec
+CV. Nawasena
+Panti Asuhan Al-Hasan - Surabaya
+PT. Indra Mukti
+KSPPS CMD Podo Katon
+Partai Golkar BPD Kota Pasuruan - Pasuruan
+Govindo Eka Prima
+Taw Prakarsa Langit Jombang SPPG - Jombang
+Gedong Roso Distindo Dlanggu - Mojokerto
+Queen Laundry & Seblak QQ Banyuwangi - Banyuwangi
+K3S Sumenep - Sumenep
+PT. Petrokimia Gresik - Gresik
+DWP Disperindag Prov. Jatim - Surabaya
+TTS
+FKPQI Kec. Sukolilo SBY - Surabaya
+IAI Lamongan - Lamongan
+FSTMI Bidang Pendidikan
+Luminor Hotel
+PGRI Kwanyar - Bangkalan
+Campina Es Krim - Surabaya
+Dynasti Waterworld Gresik - Gresik
+Mahasiswa Unair - Surabaya
+RS Unair - Surabaya
+PT. Semen Indonesia Distributor - Gresik
+PT. UPVC Indonesia
+Pelita Hati Balikpapan - Balikpapan
+Bani Sumartiah
+RT 5/RW 4 Rungkut Menanggal Harapan - Surabaya
+PPNI S2 Keperawatan
+YSA SBY - Surabaya
+Tamu Imam Jeep
+Komplek RT 09 Deltasari - Sidoarjo
+Keluarga Rano Karyo
+PT. PAL Indonesia - Surabaya
+Mahasiswa Arus
+RS. Wahidin Sudirohusodo Farmasi - Makassar
+PKK RW 3 Rungkut Barata, Kel. Rungkut Menanggal, Gunung Anyar - SBY - Surabaya
+Garuda Media Net
+PDGI Sidoarjo - Sidoarjo
+HEBE Beauty
+Diklat Unair SDM - Surabaya
+PT. Bakti Mandiri Perkasa
+Arya Group Petani Jagung
+Daycare Ketan Squard
+RS Bunda SBY-SDA - Surabaya / Sidoarjo
+PT. Santos Jaya Abadi - Sidoarjo
+Kader Posyandu Ds. Sukorejo Gresik - Gresik
+MPM Sedati - Sidoarjo
+PT. OCS Global Service
+PT. Cheil Jedang - Pasuruan
+Outlet-Outlet Gramason MJK - Mojokerto
+SAMIRA Tour & Travel
+STT ALETHEIA - Malang
+Team Sales SND Mojokerto - Mojokerto
+Pemdes Kecamatan Krian - Sidoarjo
+Bani Karjani
+Moeheri TJ Family Jombang - Jombang
+PersolKelly
+SAI Family
+Yayasan Al-Khoirot SBY - Surabaya
+Keluarga Besar Fam LO
+Rustic Market Riverside - Mojokerto
+Family Umar Moyo
+Manulife MID Group 2026
+Ibu-Ibu Perhutani
+CV. Aura Seed Indonesia
+Guru SMK Darul Jannah Al Ma'wa Paciran - Lamongan
+Family Gathering PT. SBI Tuban - Tuban
+DPMD Se-Jombang - Jombang
+Keluarga Besar Pusat Genteng SBY - Surabaya
+RS Muhammadiyah Lamongan - Lamongan
+PT. Fatma Tirta
+PT. Sarana Remaja Mandiri
+Remaja Masjid SBY - Surabaya
+Aerofest Indonesia
+Satlantas Polres Jombang - Jombang
+Bapenda Mojokerto - Mojokerto
+KPPN Mojokerto - Mojokerto
+Coca Cola Logistic Jatim - Jawa Timur
+Alumni PORGEM 71
+UMMI Barokah Jamaah Tahlil
+Sahabat Sejati
+Fun Family Autocamp
+PT. Aneka Rupa Tera
+Bethany Juanda - Sidoarjo
+Al-Amin
+Alfamidi Gemma
+Polres Mojokerto - Mojokerto
+SIP
+GCC
+Kopkar Kita PT. Kedawung Setia Industrial - Surabaya
+Staf PT. Redtroindo Nusantara
+PT. Persada Wijaya Sentosa
+IWABA Jatim - Jawa Timur
+ITS Fakultas Fisika - Surabaya
+Puskesmas Baureno - Bojonegoro
+Yamaha
+Anugerah Mandiri Grup
+CV. Tiga Jaya Kaya Raya
+Kartar Siwalangkerto SBY - Surabaya
+Corteva Agriscience
+Yayasan Kartika Jaya
+Puspa Sehat Ceria Klinik Anak
+Puskesmas Krian - Sidoarjo
+Aone
+Depo Graha Simpati
+Dosen Unair Dept Matematika - Surabaya
+CV. Insan Utama
+PT. Corps Boxer Guard
+PT. Jantra Kakikaki
+DIC
+ERAGO
+Alumni Haji 7-8 2025
+Royal Karavan - Mojokerto
+LP3I Advent
+Oktober Fest HMD
+Perum SBY RT 14 Inna Tretes - Surabaya
+Acara Ultah Swidencamp Selotapak - Mojokerto
+Pegadaian Syariah Cabang Babat - Lamongan
+PGRI
+Safina - Mojokerto
+Arayanna - Mojokerto
+PT. AZKO
+Dinas SDABMBK Pasuruan - Pasuruan
+Puskesmas Kedungadem - Bojonegoro
+Polsek Sukolilo SBY - Surabaya
+Cemindo
+Kemenhub Rembang - Rembang
+IPNU Pandaan - Pasuruan
+Keluarga Gemoy
+Boxer Indonesia
+DBMID Otomotif HMD
+Jambore Kader PKK Kab Mojokerto - Mojokerto
+Kader TBC Kec Magersari - Mojokerto
+Lepas Pisah Polres Moxer Aone - Mojokerto
+Ds. Karangpuri Kec Wonoayu SDA - Sidoarjo
+Arizona Karpet
+Pegasus Food Indonesia
+PT. Fiyansa
+Dinas Pendidikan Kab. Nganjuk - Nganjuk
+Panitia Volly Desa Trutup
+Satlinmas Kel Wates, Kec Magersari - Mojokerto
+Ascott Waterplace SBY - Surabaya
+Bangkesbangpol Provinsi Jatim - Surabaya
+TOP grup management Blessing
+Satlinmas Kedunggedang MJK - Mojokerto
+Bank Mandiri KCP Sidoarjo - Sidoarjo
+Dinas PMPTSP
+Wuling Perdana SBY - Surabaya
+Balai Teknik Sanitasi
+Masmedia Blessing
+Midtown Residence SBY Villa Agape Pacet - Surabaya
+Aksarakost Aone
+Pengurus & Staf PMI Kota Pasuruan - Pasuruan
+Muslimah Camp Milad MT AD-DUHA MJK - Mojokerto
+Kel B. Fitri HMD
+FKTP & RSU Anwar Medika - Sidoarjo
+UPT Proteksi UPH Wilker Pasuruan - Pasuruan
+Pelindo
+Basnas Mojokerto Vanda - Mojokerto
+PT. Sanwamas
+Atlet Panahan
+Ikasmako s Lamongan Pacet - Lamongan
+Universitas Madura - Pamekasan
+Pengurus Dharma Wanita Kec. Trawas - Mojokerto
+Puskesmas Plumbon Plandaan Jombang - Jombang
+TJIWI - Mojokerto
+Bakesbangpol Tulungagung - Tulungagung
+PT. Bayasu Jaya
+Guru TK Pembina Se-Kab. Mojokerto - Mojokerto
+Guru MIN 4 Jombang - Jombang
+KKMA Kepala Sekolah MA Prov. Jatim - Jawa Timur
+Guru Bojonegoro SMKN 1 Baureno - Bojonegoro
+Guru SMKN Mojoagung - Jombang
+KKG PJOK Kalitengah Lamongan - Lamongan
+SMP Nasional Malang - Malang
+Guru SMPN 2 Porong - Sidoarjo
+Guru SMP Hangtuah 1 SBY - Surabaya
+Guru SMPN 9 SBY - Surabaya
+Guru SMKN 1 Purwasari - Pasuruan
+Guru SMP Dr. Soetomo - Surabaya
+Guru SMA Dr. Soetomo - Surabaya
+Guru SMPN 1 Kemlagi - Mojokerto
+Guru MGMP Biologi SMA se MJK - Mojokerto
+Guru SMP 1 Wonoayu - Sidoarjo
+Guru SMAN Jatirogo - Tuban
+Guru SMPN 3 Peterongan - Jombang
+`.trim().split('\n');
+const all = [...education,...corporate];
+const getRegion = name => { const p=name.split(' - '); return p.length>1?p[p.length-1].trim():'Wilayah belum dicantumkan'; };
+const normalize = s => s.toLocaleLowerCase('id');
+const search=document.getElementById('search'), region=document.getElementById('region'), groups=document.getElementById('groups'), empty=document.getElementById('empty');
+document.getElementById('total').textContent=all.length;
+[...new Set(all.map(getRegion))].sort((a,b)=>a.localeCompare(b,'id')).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;region.appendChild(o)});
+function render(){
+ const q=normalize(search.value.trim()),r=region.value;
+ const sets=[['Pendidikan & Sekolah',education],['Corporate, Institusi & Organisasi',corporate]];
+ let shown=0;groups.innerHTML='';
+ sets.forEach(([title,items])=>{
+  const filtered=items.filter(n=>(!q||normalize(n).includes(q))&&(!r||getRegion(n)===r));
+  if(!filtered.length)return;shown+=filtered.length;
+  const section=document.createElement('section');section.className='group';
+  const head=document.createElement('div');head.className='group-head';
+  const h=document.createElement('h3');h.textContent=title;
+  const count=document.createElement('span');count.className='count';count.textContent=filtered.length+' lembaga/kelompok';
+  head.append(h,count);section.append(head);
+  const list=document.createElement('div');list.className='list';
+  filtered.forEach(n=>{const row=document.createElement('div');row.className='item';const dot=document.createElement('i');dot.className='dot';const label=document.createElement('span');label.textContent=n;row.append(dot,label);list.append(row)});
+  section.append(list);groups.append(section);
+ });
+ empty.style.display=shown?'none':'block';
+}
+search.addEventListener('input',render);region.addEventListener('change',render);render();
+</script>
+</body>
+</html>
