@@ -381,7 +381,7 @@ Guru SMP 1 Wonoayu - Sidoarjo
 Guru SMAN Jatirogo - Tuban
 Guru SMPN 3 Peterongan - Jombang
 `.trim().split('\n');
-const isTeenProgram = name => /\\b(SMP|SMPN|MTSN?|MTs|SMA|SMAN|SMAS|MA|MAN|SMK|OSIS|OSIM)\\b/i.test(name);
+const isTeenProgram = name => /\b(SMP|SMPN|MTSN?|MTs|SMA|SMAN|SMAS|MA|MAN|SMK|OSIS|OSIM)\b/i.test(name);
 const teen = education.filter(isTeenProgram);
 const kids = education.filter(n => !isTeenProgram(n));
 const all = [...kids,...teen,...corporate];
