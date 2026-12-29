@@ -29,7 +29,7 @@ footer{background:#0c2d27;color:#dcebe4;text-align:center;padding:25px;border-to
 </header>
 <section class="hero"><small>OUR CLIENTS & PARTNERS</small><h1>Klien & Mitra BAMAMA</h1><p>Apresiasi atas kepercayaan sekolah, lembaga pendidikan, perusahaan, instansi, organisasi, dan komunitas yang pernah berkegiatan bersama BAMAMA Outbound Provider.</p></section>
 <main>
-<div class="intro"><div><h2>Jaringan Kolaborasi</h2><p>Telusuri daftar klien dan mitra berdasarkan nama atau wilayah.</p></div><div class="stats"><div class="stat"><b id="total">0</b><span>Nama terdaftar</span></div><div class="stat"><b>2</b><span>Kategori utama</span></div></div></div>
+<div class="intro"><div><h2>Jaringan Kolaborasi</h2><p>Telusuri daftar klien dan mitra berdasarkan nama atau wilayah.</p></div><div class="stats"><div class="stat"><b id="total">0</b><span>Nama terdaftar</span></div><div class="stat"><b>3</b><span>Kategori utama</span></div></div></div>
 <div class="controls"><input id="search" type="search" placeholder="Cari nama lembaga, sekolah, perusahaan..."><select id="region"><option value="">Semua wilayah</option></select></div>
 <div id="groups"></div><div class="empty" id="empty">Tidak ada nama yang cocok dengan pencarian.</div>
 </main>
@@ -381,7 +381,10 @@ Guru SMP 1 Wonoayu - Sidoarjo
 Guru SMAN Jatirogo - Tuban
 Guru SMPN 3 Peterongan - Jombang
 `.trim().split('\n');
-const all = [...education,...corporate];
+const isTeenProgram = name => /\\b(SMP|SMPN|MTSN?|MTs|SMA|SMAN|SMAS|MA|MAN|SMK|OSIS|OSIM)\\b/i.test(name);
+const teen = education.filter(isTeenProgram);
+const kids = education.filter(n => !isTeenProgram(n));
+const all = [...kids,...teen,...corporate];
 const getRegion = name => { const p=name.split(' - '); return p.length>1?p[p.length-1].trim():'Wilayah belum dicantumkan'; };
 const normalize = s => s.toLocaleLowerCase('id');
 const search=document.getElementById('search'), region=document.getElementById('region'), groups=document.getElementById('groups'), empty=document.getElementById('empty');
@@ -389,7 +392,7 @@ document.getElementById('total').textContent=all.length;
 [...new Set(all.map(getRegion))].sort((a,b)=>a.localeCompare(b,'id')).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;region.appendChild(o)});
 function render(){
  const q=normalize(search.value.trim()),r=region.value;
- const sets=[['Pendidikan & Sekolah',education],['Corporate, Institusi & Organisasi',corporate]];
+ const sets=[['OUTBOUND KID – TK & SD',kids],['LDKS / LDKM – SMP & SMA',teen],['CORPORATE & INSTITUSI',corporate]];
  let shown=0;groups.innerHTML='';
  sets.forEach(([title,items])=>{
   const filtered=items.filter(n=>(!q||normalize(n).includes(q))&&(!r||getRegion(n)===r));
