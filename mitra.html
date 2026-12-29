@@ -20,12 +20,34 @@ input,select{width:100%;padding:13px 14px;border:1px solid #d7e1da;border-radius
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:8px 22px 18px}.item{padding:11px 2px;border-bottom:1px solid #edf1ee;display:flex;gap:10px;align-items:flex-start;font-size:14px}.dot{width:8px;height:8px;min-width:8px;border-radius:50%;background:var(--orange);margin-top:7px}.empty{display:none;padding:30px;text-align:center;color:var(--muted)}
 footer{background:#0c2d27;color:#dcebe4;text-align:center;padding:25px;border-top:5px solid var(--orange);font-size:13px}
 @media(max-width:650px){header{justify-content:center;text-align:center}nav{justify-content:center}.controls{grid-template-columns:1fr}.list{grid-template-columns:1fr;padding:5px 17px 15px}.hero{padding:48px 7%}.brand img{width:58px;height:52px}}
+
+.main-nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-left:auto}
+.main-nav>a,.nav-dropdown>summary{display:block;color:var(--green);text-decoration:none;padding:10px 15px;border-radius:28px;font-size:13px;font-weight:900;letter-spacing:.35px;cursor:pointer;list-style:none;white-space:nowrap}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.main-nav>a:hover,.nav-dropdown>summary:hover,.nav-dropdown[open]>summary{background:var(--green2);color:#fff}
+.nav-dropdown{position:relative}
+.chevron{font-size:12px;margin-left:5px}
+.dropdown-menu{position:absolute;right:0;top:calc(100% + 9px);min-width:185px;padding:8px;background:#fff;border:1px solid #e4ece6;border-radius:12px;box-shadow:0 12px 28px #123f3526;z-index:50}
+.dropdown-menu a{display:block!important;margin:0!important;padding:11px 13px!important;border-radius:8px!important;color:var(--green)!important;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
+.dropdown-menu a:hover{background:#edf6ef!important;color:var(--green2)!important}
+@media(max-width:700px){.main-nav{width:100%;justify-content:flex-end;gap:5px}.main-nav>a,.nav-dropdown>summary{padding:9px 11px;font-size:12px}.dropdown-menu{right:0}}
+
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="/"><img src="logobmm.png" alt="Logo BAMAMA"><span><strong>BAMAMA</strong><small>OUTBOUND PROVIDER</small></span></a>
-<nav><a href="/">Home</a><a href="/#about">Profil</a><a href="/#program">Program</a><a href="/#paket">Paket</a><a href="/mitra.html">Klien & Mitra</a><a href="/#kontak">Kontak</a></nav>
+<nav class="main-nav">
+<a href="/">Home</a>
+<details class="nav-dropdown">
+<summary>LAYANAN <span class="chevron">▾</span></summary>
+<div class="dropdown-menu"><a href="/#program">Program</a><a href="/#paket">Paket</a></div>
+</details>
+<details class="nav-dropdown">
+<summary>INFORMASI <span class="chevron">▾</span></summary>
+<div class="dropdown-menu"><a href="/#about">Profil</a><a href="/mitra.html">Klien &amp; Mitra</a><a href="/#kontak">Kontak</a></div>
+</details>
+</nav>
 </header>
 <section class="hero"><small>OUR CLIENTS & PARTNERS</small><h1>Klien & Mitra BAMAMA</h1><p>Apresiasi atas kepercayaan sekolah, lembaga pendidikan, perusahaan, instansi, organisasi, dan komunitas yang pernah berkegiatan bersama BAMAMA Outbound Provider.</p></section>
 <main>
