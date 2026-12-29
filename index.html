@@ -281,6 +281,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-of
 /* Ensure Contact navigation item has a visible background */
 .single-dropdown a:nth-child(8){background:#c9792c;color:#fff}
 .single-dropdown a:nth-child(8):hover{background:#ad641f;color:#fff}
+
+/* Kontak: target by destination so its color survives menu style overrides */
+.single-dropdown a[href="#kontak"],.single-dropdown a[href="#kontak"]:visited{background:#c9792c!important;color:#fff!important;display:block!important;visibility:visible!important;opacity:1!important}
+.single-dropdown a[href="#kontak"]:hover{background:#ad641f!important;color:#fff!important}
 </style>
 </head>
 <body>
