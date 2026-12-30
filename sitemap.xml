@@ -2,19 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/mitra.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/mitra</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/outbound-kids.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/ldks-sekolah.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/team-building.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/family-gathering.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/galeri.html</loc></url>
+  <url>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/outbound-kids</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/ldks-sekolah</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/team-building</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/family-gathering</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/galeri</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
