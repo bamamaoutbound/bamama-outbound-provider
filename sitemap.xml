@@ -1,45 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-02</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA1726.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/mitra</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA3834.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/outbound-kids</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/SPLT3876.JPG</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/ldks-sekolah</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA7522.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/team-building</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA7522.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/family-gathering</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA4008.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/galeri</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://bamama-outbound-provider.trawasoutbound.workers.dev/IMG-20261229-WA1726.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
